@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reserveer je Nexus · NEXUS EVO-GT</title>
+<meta name="theme-color" content="#160d1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<main class="res">
+  <a class="back" href="./">← Terug naar de NEXUS EVO-GT</a>
+  <h1>Reserveer je <span>Nexus</span></h1>
+  <img class="car" src="assets/kv-2.jpg" alt="De NEXUS EVO-GT van voren, de ringlampen in de witte lichtbalk.">
+
+  <form id="form" novalidate>
+    <label for="naam">Naam
+      <input id="naam" name="naam" autocomplete="name" required>
+    </label>
+    <label for="mail">E-mail
+      <input id="mail" name="mail" type="email" autocomplete="email" inputmode="email" required>
+    </label>
+    <label for="model">Model
+      <select id="model" name="model">
+        <option>NEXUS EVO-GT (tweezitter)</option>
+        <option>NEXUS EVO-GT 5-zitter</option>
+      </select>
+    </label>
+    <label for="bericht">Bericht <small>(mag leeg blijven)</small>
+      <textarea id="bericht" name="bericht"></textarea>
+    </label>
+    <button class="button" type="submit" id="send">Reserveer</button>
+    <p class="status" id="status" role="status"></p>
+  </form>
+</main>
+
+<!-- De pop-up met het nummer van de reservering -->
+<dialog id="pop" aria-labelledby="pop-title">
+  <div class="pop">
+    <p id="pop-title">Je bent reservering nummer</p>
+    <p class="num" id="num">1</p>
+    <p class="dim" id="pop-model"></p>
+    <a class="button" id="mailbtn" href="#">Stuur je gegevens naar Nexus</a>
+    <button class="link" id="close" type="button">Sluiten</button>
+  </div>
+</dialog>
+
+<script src="reserveren.js?v=1"></script>
+</body>
+</html>

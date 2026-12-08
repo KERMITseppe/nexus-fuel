@@ -52,12 +52,21 @@ section { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max
 .wide img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .caption { margin: 14px 20px 0; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(28px, 8vw, 56px); line-height: .9; }
 
-/* De modellen */
-.models h2 { font-size: clamp(38px, 10vw, 72px); margin-bottom: 20px; }
-.models ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.models li { background: var(--panel); border-radius: 14px; overflow: hidden; }
-.models img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.models li span { display: block; padding: 10px 12px; font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+/* De twee modellen, elk apart, vrijstaand op de donkere achtergrond */
+.models { display: grid; gap: 40px; }
+.models h2 { font-size: clamp(38px, 10vw, 72px); }
+.model { display: grid; justify-items: center; text-align: center; gap: 6px;
+  background: radial-gradient(ellipse at 50% 60%, rgba(254,127,156,.16), transparent 65%); }
+.model img { width: min(100%, 560px); aspect-ratio: 1; object-fit: contain; }
+.model h3 { margin: -8px 0 0; font-family: var(--display); font-weight: 900; font-size: clamp(30px, 8vw, 48px); text-transform: uppercase; letter-spacing: .02em; }
+.model h3 span { color: var(--pink); }
+.model p { margin: 0; color: var(--dim); }
+
+/* De dyno en de pomp naast elkaar */
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.duo figure { margin: 0; background: var(--panel); border-radius: 14px; overflow: hidden; }
+.duo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.duo figcaption { padding: 10px 12px; font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
 
 /* Onderaan */
 .last { position: relative; }
@@ -76,7 +85,37 @@ footer .small { font-size: 12px; }
   .film p { margin-left: 0; }
   .wide img { border-radius: 16px; }
   .wide { padding-left: 20px; padding-right: 20px; }
-  .models ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .models { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .models h2 { grid-column: 1 / -1; }
+  .duo { max-width: 760px; margin: 0 auto; width: 100%; gap: 20px; }
 }
+
+/* De reserveringspagina */
+.res { min-height: 100svh; display: grid; align-content: start; gap: 28px;
+  padding-block: 32px 48px; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right));
+  max-width: 560px; margin: 0 auto; }
+.back { color: var(--dim); text-decoration: none; font-size: 15px; }
+.back:hover, .back:focus-visible { color: var(--pink); }
+.res h1 { font-size: clamp(48px, 14vw, 88px); }
+.res .car { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; }
+form { display: grid; gap: 18px; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+label small { font-weight: 400; color: var(--dim); }
+input, select, textarea { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid #4a3760; border-radius: 12px; padding: 14px; min-height: 52px; width: 100%; }
+textarea { min-height: 96px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--pink); outline-offset: 1px; }
+form .button { border: 0; cursor: pointer; justify-self: start; }
+.status { margin: 0; color: var(--dim); font-size: 14px; min-height: 1.5em; }
+
+/* De pop-up met het nummer */
+dialog { border: 0; border-radius: 20px; padding: 0; background: var(--panel); color: var(--fg); width: min(92vw, 420px);
+  box-shadow: 0 0 0 1px rgba(254,127,156,.4), 0 0 60px rgba(254,127,156,.3); }
+dialog::backdrop { background: rgba(10,5,16,.75); }
+.pop { display: grid; gap: 12px; justify-items: center; text-align: center; padding: 32px 24px 28px; }
+.pop p { margin: 0; }
+.pop .num { font-family: var(--display); font-weight: 900; font-size: clamp(88px, 28vw, 140px); line-height: .85; color: var(--pink); }
+.pop .dim { color: var(--dim); font-size: 14px; }
+.pop .button { border: 0; cursor: pointer; }
+.pop .link { background: none; border: 0; color: var(--dim); font: inherit; text-decoration: underline; cursor: pointer; padding: 6px; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
