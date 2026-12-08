@@ -68,6 +68,16 @@ section { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max
 .duo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .duo figcaption { padding: 10px 12px; font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
 
+/* Het merk: de drie formaten */
+.brand { display: grid; gap: 20px; }
+.brand h2 { font-size: clamp(38px, 10vw, 72px); }
+.brand-intro { margin: -8px 0 0; color: var(--dim); }
+.brand-grid { display: grid; gap: 20px; }
+.brand-grid figure { margin: 0; background: var(--panel); border-radius: 16px; overflow: hidden; }
+.brand-grid img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.brand-grid figcaption { padding: 14px 16px 18px; color: var(--dim); font-size: 15px; line-height: 1.45; }
+.brand-grid b { display: block; margin-bottom: 4px; color: var(--fg); font-family: var(--display); font-weight: 900; font-size: 24px; text-transform: uppercase; letter-spacing: .03em; }
+
 /* Onderaan */
 .last { position: relative; }
 .end { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 28px 20px 0; }
@@ -87,6 +97,7 @@ footer .small { font-size: 12px; }
   .wide { padding-left: 20px; padding-right: 20px; }
   .models { grid-template-columns: 1fr 1fr; column-gap: 32px; }
   .models h2 { grid-column: 1 / -1; }
+  .brand-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .duo { max-width: 760px; margin: 0 auto; width: 100%; gap: 20px; }
 }
 
