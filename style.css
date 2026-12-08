@@ -57,7 +57,7 @@ section { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max
 .models ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .models li { background: var(--panel); border-radius: 14px; overflow: hidden; }
 .models img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.models span { display: block; padding: 10px 12px; font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+.models li span { display: block; padding: 10px 12px; font-weight: 600; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
 
 /* Onderaan */
 .last { position: relative; }
