@@ -39,11 +39,16 @@ form.addEventListener("submit", async (e) => {
 
 // "Stuur je gegevens naar Nexus": de mail gaat open, er valt confetti in de kleuren van Nexus,
 // de pop-up gaat dicht en daarna ga je terug naar de home pagina.
-document.getElementById("mailbtn").addEventListener("click", () => {
+// De pagina doet het zelf in deze volgorde, zodat het ook werkt als de gsm geen mail-app opent:
+// de pop-up dicht, confetti, dan de mail, dan terug naar home.
+document.getElementById("mailbtn").addEventListener("click", (e) => {
+  e.preventDefault();
+  const mailto = e.currentTarget.href;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  setTimeout(() => pop.close(), 150);
+  pop.close();
   if (!still) confetti();
-  setTimeout(() => { location.href = "./"; }, still ? 600 : 2400);
+  setTimeout(() => { location.href = mailto; }, 300);
+  setTimeout(() => { location.href = "./"; }, still ? 900 : 2400);
 });
 
 function confetti() {
