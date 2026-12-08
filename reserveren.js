@@ -37,5 +37,43 @@ form.addEventListener("submit", async (e) => {
   pop.showModal();
 });
 
+// "Stuur je gegevens naar Nexus": de mail gaat open, er valt confetti in de kleuren van Nexus,
+// de pop-up gaat dicht en daarna ga je terug naar de home pagina.
+document.getElementById("mailbtn").addEventListener("click", () => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(() => pop.close(), 150);
+  if (!still) confetti();
+  setTimeout(() => { location.href = "./"; }, still ? 600 : 2400);
+});
+
+function confetti() {
+  const c = document.createElement("canvas");
+  c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10";
+  document.body.appendChild(c);
+  const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+  c.width = W * dpr; c.height = H * dpr;
+  const g = c.getContext("2d"); g.scale(dpr, dpr);
+  const colours = ["#fe7f9c", "#f1ebf5", "#e8402a", "#ffb300", "#4fc3f7"];
+  const bits = Array.from({ length: 160 }, (_, i) => ({
+    x: W / 2 + (Math.random() - 0.5) * 60, y: H * 0.45,
+    vx: (Math.random() - 0.5) * 14, vy: -6 - Math.random() * 12,
+    w: 6 + Math.random() * 6, h: 3 + Math.random() * 5,
+    a: Math.random() * Math.PI, va: (Math.random() - 0.5) * 0.4,
+    col: colours[i % colours.length],
+  }));
+  const t0 = performance.now();
+  (function frame(now) {
+    const t = (now - t0) / 1000;
+    g.clearRect(0, 0, W, H);
+    g.globalAlpha = Math.max(0, 1 - Math.max(0, t - 1.6) / 0.6);
+    for (const b of bits) {
+      b.vy += 0.35; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.a += b.va;
+      g.save(); g.translate(b.x, b.y); g.rotate(b.a); g.fillStyle = b.col;
+      g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); g.restore();
+    }
+    if (t < 2.2) requestAnimationFrame(frame); else c.remove();
+  })(t0);
+}
+
 document.getElementById("close").addEventListener("click", () => pop.close());
 pop.addEventListener("click", (e) => { if (e.target === pop) pop.close(); });
